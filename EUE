@@ -1,0 +1,212 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Halo Acquire Solo</title>
+<style>
+body{
+    font-family:Arial,sans-serif;
+    background:#0f172a;
+    color:white;
+    text-align:center;
+    margin:0;
+    padding:20px;
+}
+h1{
+    color:gold;
+}
+.panel{
+    background:#1e293b;
+    padding:15px;
+    border-radius:12px;
+    margin:10px auto;
+    max-width:700px;
+}
+.card{
+    display:inline-block;
+    width:180px;
+    background:#334155;
+    margin:8px;
+    padding:12px;
+    border-radius:10px;
+    cursor:pointer;
+    transition:.2s;
+}
+.card:hover{
+    transform:scale(1.05);
+}
+.hp{
+    font-size:24px;
+    font-weight:bold;
+}
+#log{
+    text-align:left;
+    max-width:700px;
+    margin:auto;
+    background:#111827;
+    height:250px;
+    overflow-y:auto;
+    padding:10px;
+    border-radius:10px;
+}
+button{
+    padding:10px 20px;
+    font-size:18px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<h1>⚜ Halo Acquire Solo ⚜</h1>
+
+<div class="panel">
+<div class="hp">Your HP: <span id="playerHp">100</span></div>
+<div class="hp">AI HP: <span id="enemyHp">100</span></div>
+</div>
+
+<div class="panel">
+<h2>Your Cards</h2>
+
+<div class="card" onclick="playCard('Golden Halo',25,0)">
+<h3>Golden Halo</h3>
+<p>25 Damage</p>
+</div>
+
+<div class="card" onclick="playCard('Ocean Halo',0,15)">
+<h3>Ocean Halo</h3>
+<p>Heal 15</p>
+</div>
+
+<div class="card" onclick="playCard('Sword Slash',10,0)">
+<h3>Sword Slash</h3>
+<p>10 Damage</p>
+</div>
+
+<div class="card" onclick="playCard('Cannon Blast',15,0)">
+<h3>Cannon Blast</h3>
+<p>15 Damage</p>
+</div>
+
+<div class="card" onclick="playCard('Thunder Strike',20,0)">
+<h3>Thunder Strike</h3>
+<p>20 Damage</p>
+</div>
+
+<div class="card" onclick="playCard('Celestial Halo',30,0)">
+<h3>Celestial Halo</h3>
+<p>30 Damage</p>
+</div>
+
+</div>
+
+<div class="panel">
+<button onclick="restartGame()">New Game</button>
+</div>
+
+<div id="log">
+<b>Battle Log</b><br>
+</div>
+
+<script>
+
+let playerHp = 100;
+let enemyHp = 100;
+
+function updateUI(){
+document.getElementById("playerHp").innerText = playerHp;
+document.getElementById("enemyHp").innerText = enemyHp;
+}
+
+function log(message){
+const logBox = document.getElementById("log");
+logBox.innerHTML += "<br>" + message;
+logBox.scrollTop = logBox.scrollHeight;
+}
+
+function playCard(name,damage,heal){
+
+if(playerHp<=0 || enemyHp<=0){
+return;
+}
+
+if(damage>0){
+enemyHp -= damage;
+log("🟡 You played " + name + " for " + damage + " damage.");
+}
+
+if(heal>0){
+playerHp += heal;
+if(playerHp>100) playerHp=100;
+log("💙 You played " + name + " and healed " + heal + ".");
+}
+
+if(enemyHp<=0){
+enemyHp=0;
+updateUI();
+log("🏆 Victory! You defeated the AI.");
+alert("You Win!");
+return;
+}
+
+updateUI();
+
+setTimeout(aiTurn,800);
+}
+
+function aiTurn(){
+
+let roll = Math.floor(Math.random()*4);
+
+if(enemyHp < 35){
+
+enemyHp += 15;
+
+if(enemyHp>100){
+enemyHp=100;
+}
+
+log("🤖 AI used Ocean Halo and healed 15 HP.");
+
+}else{
+
+let damage = [10,15,20,25][roll];
+
+playerHp -= damage;
+
+log("🤖 AI attacked for " + damage + " damage.");
+}
+
+if(playerHp<=0){
+playerHp=0;
+updateUI();
+log("💀 Defeat! The AI wins.");
+alert("AI Wins!");
+return;
+}
+
+updateUI();
+}
+
+function restartGame(){
+
+playerHp = 100;
+enemyHp = 100;
+
+document.getElementById("log").innerHTML =
+"<b>Battle Log</b><br>New game started.";
+
+updateUI();
+}
+
+updateUI();
+
+</script>
+
+</body>
+</html>
+```
